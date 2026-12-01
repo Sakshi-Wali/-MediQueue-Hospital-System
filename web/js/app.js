@@ -337,6 +337,18 @@ const actions = {
       await refresh();
     });
   },
+  archive(id) {
+    if (!needLive()) return;
+    const p = byId(id);
+    if (!confirm(`Archive ${p.name}? Their details will remain available in Patient Records.`)) return;
+
+    run(async () => {
+      const r = await api('/api/archive', { id });
+      if (!r.ok) { toast(r.error, true); return; }
+      toast('Patient archived successfully.');
+      await refresh();
+    });
+  },
   view(id) {
     const p = byId(id), t = x => x ? new Date(x * 1000).toLocaleString() : '-';
     modal(`<h2>${esc(p.name)} ${pri(p)}</h2><dl><dt>Patient ID</dt><dd>${p.displayId}</dd><dt>Age / gender</dt><dd>${p.age} / ${esc(p.gender)}</dd>
