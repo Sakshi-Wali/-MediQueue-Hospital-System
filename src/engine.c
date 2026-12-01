@@ -63,6 +63,7 @@ static void cmdState(void) {
     int n = snapshotQueue(&pq, &list);           /* queue in serving order, from the C heap */
     if (n < 0) { fail("Out of memory."); return; }
     int byPri[4] = {0}, waitPri[4] = {0}, byStatus[3] = {0}, waitCnt = 0;
+    int activeTotal = 0;
     double waitSum = 0;
     for (int i = 0; i < reg.count; i++) {
         const Patient *p = &reg.items[i];
