@@ -258,6 +258,8 @@ int main(int argc, char **argv) {
     else if (strcmp(c, "register") == 0)  cmdRegister(argc, argv);
     else if (strcmp(c, "call-next") == 0) cmdCallNext();
     else if (strcmp(c, "complete") == 0 && argc > 2) cmdComplete(argv[2]);
+    else if (strcmp(c, "archive") == 0 && argc > 2) cmdArchive(argv[2]);
+    else if (strcmp(c, "search") == 0 && argc > 2) cmdSearch(argv[2]);
     static void cmdArchive(char *text) {
     int id;
     if (!parsePatientId(text, &id)) {
