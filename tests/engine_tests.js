@@ -74,6 +74,23 @@ t('T08 call next / complete rules, empty queue, no double completion', () => {
   eq(j(['call-next']).ok, true); eq(j(['call-next']).ok, false);
   eq(j(['complete', '1']).ok, true); eq(j(['complete', '1']).ok, false, 'second completion');
 });
+t('T15 archive completed patient and keep it searchable', () => {
+  reset();
+  reg('Asha Rao', 30, 'Normal');
+  j(['call-next']);
+  j(['complete', '1']);
+
+  const a = j(['archive', '1']);
+  eq(a.ok, true);
+
+  const s = j(['state']);
+  eq(s.stats.total, 0);
+  eq(s.stats.completed, 0);
+  eq(s.patients.length, 1);
+  eq(s.patients[0].archived, 1);
+  eq(j(['search', 'Asha Rao']).ids, [1]);
+  eq(j(['archive', '1']).ok, false);
+});
 t('T09 estimated wait uses measured consultation length (15 min)', () => {
   reset([L(1, 'Done One', 3, 2, '2026-11-05', BASE, BASE + 60, BASE + 960), L(2, 'Done Two', 3, 2, '2026-11-05', BASE, BASE + 60, BASE + 960),
          L(3, 'Done Three', 3, 2, '2026-11-05', BASE, BASE + 60, BASE + 960), L(4, 'Wait Four', 3, 0, '2026-11-05', BASE, 0, 0),
