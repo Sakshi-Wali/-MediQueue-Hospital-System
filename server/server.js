@@ -109,8 +109,10 @@ async function api(req, res, url) {
     } else if (p === '/api/complete') {
       r = await callJson(['complete', s(b.id)]);
       if (r.ok) await afterChange(() => notif.notify('completed', r.patient));
-    } else if (p === '/api/backup') r = await callJson(['backup']);
-    else if (p === '/api/restore') {
+    } else if (p === '/api/archive') {
+      r = await callJson(['archive', s(b.id)]);
+      if (r.ok) await afterChange(() => {});else if (p === '/api/backup') r = await callJson(['backup']);
+    }else if (p === '/api/restore') {
       if (!BACKUP_RE.test(s(b.file))) r = { ok: false, error: 'Invalid backup file name.' };
       else r = await callJson(['restore', s(b.file)]);
     }
