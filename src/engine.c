@@ -67,7 +67,10 @@ static void cmdState(void) {
     double waitSum = 0;
     for (int i = 0; i < reg.count; i++) {
         const Patient *p = &reg.items[i];
-        byPri[p->priority]++; byStatus[p->status]++;
+        if (p->archived) continue;
+        activeTotal++;
+        byPri[p->priority]++; 
+        byStatus[p->status]++;
         if (p->status == STATUS_WAITING) waitPri[p->priority]++;
         if (p->calledAt > 0) { waitSum += difftime(p->calledAt, p->registeredAt); waitCnt++; }
     }
