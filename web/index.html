@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hospital Patient Management - Priority Queue</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<aside id="side">
+  <div class="brand"><span class="logo">+</span><div><b>MediQueue</b><small>Priority Queue Demo</small></div></div>
+  <nav>
+    <a href="#/dashboard" data-r="dashboard">📊 Dashboard</a>
+    <a href="#/register" data-r="register">➕ Register Patient</a>
+    <a href="#/queue" data-r="queue">📋 Patient Queue</a>
+    <a href="#/manage" data-r="manage">🛠 Queue Management</a>
+    <a href="#/records" data-r="records">🗂 Patient Records</a>
+    <a href="#/notifications" data-r="notifications">🔔 Notifications <span id="nbadge" class="nb" hidden></span></a>
+    <a href="#/reports" data-r="reports">📈 Reports</a>
+  </nav>
+  <p class="sidenote">Queue ordering is computed by a heap written in C. Educational demo - fictional data only.</p>
+</aside>
+<div id="shell">
+  <header>
+    <button class="ghost" id="menuBtn" data-act="menu" aria-label="Menu">☰</button>
+    <h1 id="title">Dashboard</h1>
+    <button class="ghost" id="themeBtn" data-act="theme" title="Switch light / dark">◐ Theme</button>
+    <button class="ghost" id="logoutBtn" type="button">Log out</button>
+  </header>
+  <div id="banner"></div>
+  <main id="view"><p class="muted">Loading...</p></main>
+</div>
+<div id="busy" hidden><div class="spin"></div></div>
+<div id="pop"></div>
+<div id="toast" role="status"></div>
+<dialog id="dlg"></dialog>
+<script src="js/auth.js"></script>
+</body>
+</html>
