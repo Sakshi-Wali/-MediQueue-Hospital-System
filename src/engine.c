@@ -44,8 +44,9 @@ static void printPatient(const Patient *p, int pos) {
     printf(",\"regDate\":\"%s\",\"regTime\":\"%s\"", p->regDate, p->regTime);
     printf(",\"registeredAt\":%.0f,\"calledAt\":%.0f,\"completedAt\":%.0f,\"arrivalSeq\":%ld",
            (double)p->registeredAt, (double)p->calledAt, (double)p->completedAt, p->arrivalSeq);
-    printf(",\"queuePosition\":%d,\"patientsAhead\":%d,\"estimatedWaitMin\":%d}",
-           pos, pos > 0 ? pos - 1 : 0, pos > 0 ? (pos - 1) * minutesPerPatient : 0);
+    printf(",\"archived\":%d,\"queuePosition\":%d,\"patientsAhead\":%d,\"estimatedWaitMin\":%d}",
+       p->archived, pos, pos > 0 ? pos - 1 : 0,
+       pos > 0 ? (pos - 1) * minutesPerPatient : 0);
 }
 
 static int save(void) {
