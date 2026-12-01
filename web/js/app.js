@@ -38,7 +38,7 @@ let RD = null, B = [];
 const byId = id => S.patients.find(p => p.id === id);
 const waiting = () => S.queue.map(byId);
 const inProg = () => S.patients.filter(p => p.status === 'In Progress');
-const done = () => S.patients.filter(p => p.status === 'Completed');
+const done = () => S.patients.filter(p => p.status.toLowerCase() === 'Completed');
 const pri = p => `<span class="badge ${p.priority.toLowerCase()}">${p.priority}</span>`;
 const stat = p => `<span class="st ${p.status.replace(' ', '').toLowerCase()}">${p.status}</span>`;
 const pos = p => `<span class="pos ${p.queuePosition === 1 ? 'first' : ''}">${p.queuePosition}</span>`;
