@@ -261,9 +261,23 @@ function recTable() {
   const q = F.q.trim().toLowerCase();
   const rows = S.patients.filter(p =>
     (live ? (!q || (F.ids && F.ids.has(p.id))) : (!q || p.name.toLowerCase().includes(q) || p.displayId.toLowerCase() === q)) &&
-    (!F.pri || p.priority === F.pri) && (!F.st || p.status === F.st) && (!F.from || p.regDate >= F.from) && (!F.to || p.regDate <= F.to));
+    (!F.pri || p.priority === F.pri) && (!F.st || p.status === F.st) &&
+    (!F.from || p.regDate >= F.from) && (!F.to || p.regDate <= F.to));
+
   return rows.length ? table(['ID', 'Name', 'Age', 'Priority', 'Status', 'Registered', ''],
-    rows.map(p => `<tr><td>${p.displayId}</td><td>${esc(p.name)}</td><td>${p.age}</td><td>${pri(p)}</td><td>${stat(p)}</td><td>${p.regDate} ${p.regTime}</td><td><button class="sm sec" data-act="view" data-id="${p.id}">View</button></td></tr>`).join(''))
+    rows.map(p => `<tr>
+      <td>${p.displayId}</td>
+      <td>${esc(p.name)}</td>
+      <td>${p.age}</td>
+      <td>${pri(p)}</td>
+      <td>${stat(p)}</td>
+      <td>${p.regDate} ${p.regTime}</td>
+      <td>
+        <button class="sm sec" data-act="view" data-id="${p.id}">View</button>
+        ${p.archived ? '<span>Archived</span>' :
+          p.status === 'completed' ? `<button class="sm sec" data-act="archive" data-id="${p.id}">Archive</button>` : ''}
+      </td>
+    </tr>`).join(''))
     : empty('No matching records', 'Try clearing the search or filters.');
 }
 
