@@ -76,7 +76,7 @@ static void cmdState(void) {
     }
     printf("{\"ok\":true,\"engine\":\"C binary min-heap priority queue\",\"nextId\":%d,", reg.nextId);
     printf("\"stats\":{\"total\":%d,\"waiting\":%d,\"inProgress\":%d,\"completed\":%d,",
-           reg.count, byStatus[0], byStatus[1], byStatus[2]);
+          activeTotal, byStatus[0], byStatus[1], byStatus[2]);
     printf("\"byPriority\":{\"emergency\":%d,\"urgent\":%d,\"normal\":%d},", byPri[1], byPri[2], byPri[3]);
     printf("\"waitingByPriority\":{\"emergency\":%d,\"urgent\":%d,\"normal\":%d},", waitPri[1], waitPri[2], waitPri[3]);
     if (waitCnt) printf("\"avgWaitSeconds\":%.0f,", waitSum / waitCnt);
