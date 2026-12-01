@@ -72,7 +72,7 @@ int loadPatientRecordsEx(PatientRegistry *reg, PriorityQueue *pq, const char *pa
             (*skipped)++;
             continue;
         }
-        if (p.status == STATUS_WAITING)     /* rebuild the heap from waiting patients */
+        if (p.status == STATUS_WAITING && !p.archived)     /* rebuild the heap from waiting patients */  
             insertPatient(pq, p);
         loaded++;
     }
