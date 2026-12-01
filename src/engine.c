@@ -155,42 +155,7 @@ static void cmdComplete(char *text) {
     if (!save()) return;
     printf("{\"ok\":true,\"patient\":"); printPatient(&reg.items[findIndexById(&reg, id)], 0); printf("}\n");
 }
-static void cmdArchive(char *text) {
-    int id;
-    if (!parsePatientId(text, &id)) {
-        fail("Invalid patient ID.");
-        return;
-    }
 
-    int idx = findIndexById(&reg, id);
-    if (idx < 0) {
-        fail("No patient with that ID.");
-        return;
-    }
-
-    Patient *p = &reg.items[idx];
-
-    if (p->status != STATUS_COMPLETED) {
-        fail("Only completed patients can be archived.");
-        return;
-    }
-
-    if (p->archived) {
-        fail("Patient is already archived.");
-        return;
-    }
-
-    p->archived = 1;
-
-    if (!save()) {
-        p->archived = 0;
-        return;
-    }
-
-    printf("{\"ok\":true,\"patient\":");
-    printPatient(p, 0);
-    printf("}\n");
-}
 static void cmdSearch(char *text) {
     int *hits = malloc((reg.count > 0 ? reg.count : 1) * sizeof(int)), n = 0, id;
     if (!hits) { fail("Out of memory."); return; }
@@ -256,7 +221,42 @@ static void cmdRestore(const char *name) {
     if (!restorePatientRecords(name, dataFile, safety, sizeof safety, &n, err, sizeof err)) { fail(err); return; }
     printf("{\"ok\":true,\"records\":%d,\"safetyBackup\":", n); jstr(safety); printf("}\n");
 }
+static void cmdArchive(char *text) {
+    int id;
+    if (!parsePatientId(text, &id)) {
+        fail("Invalid patient ID.");
+        return;
+    }
 
+    int idx = findIndexById(&reg, id);
+    if (idx < 0) {
+        fail("No patient with that ID.");
+        return;
+    }
+
+    Patient *p = &reg.items[idx];
+
+    if (p->status != STATUS_COMPLETED) {
+        fail("Only completed patients can be archived.");
+        return;
+    }
+
+    if (p->archived) {
+        fail("Patient is already archived.");
+        return;
+    }
+
+    p->archived = 1;
+
+    if (!save()) {
+        p->archived = 0;
+        return;
+    }
+
+    printf("{\"ok\":true,\"patient\":");
+    printPatient(p, 0);
+    printf("}\n");
+}
 /* Measure the real average consultation length once 3+ consultations are completed. */
 static void computeConsultMinutes(void) {
     double sum = 0;
@@ -295,11 +295,6 @@ int main(int argc, char **argv) {
     else if (strcmp(c, "complete") == 0 && argc > 2) cmdComplete(argv[2]);
     else if (strcmp(c, "archive") == 0 && argc > 2) cmdArchive(argv[2]);
     else if (strcmp(c, "search") == 0 && argc > 2) cmdSearch(argv[2]);
-    
-
-
-where should i apply this
-    else if (strcmp(c, "search") == 0 && argc > 2)   cmdSearch(argv[2]);
     else if (strcmp(c, "csv") == 0)       cmdCsv(argc > 2 ? argv[2] : "", argc > 3 ? argv[3] : "",
                                                  argc > 4 ? argv[4] : "", argc > 5 ? argv[5] : "");
     else if (strcmp(c, "restore") == 0 && argc > 2) cmdRestore(argv[2]);
