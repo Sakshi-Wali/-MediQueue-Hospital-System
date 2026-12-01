@@ -102,6 +102,7 @@ static void cmdState(void) {
     int nd = 0;
     for (int i = 0; i < reg.count; i++) {
         const Patient *p = &reg.items[i];
+        if (p->archived) continue;
         int k = 0;
         while (k < nd && strcmp(dates[k], p->regDate) != 0) k++;
         if (k == nd && nd < 366) strcpy(dates[nd++], p->regDate);
