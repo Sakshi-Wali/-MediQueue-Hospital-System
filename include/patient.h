@@ -21,6 +21,7 @@ typedef struct {
     time_t calledAt;         /* 0 until the patient is called */
     time_t completedAt;      /* 0 until consultation is complete */
     long   arrivalSeq;       /* 1,2,3... never reused: keeps first-come-first-served */
+    int    archived;  /* 0 = active, 1 = archived */
     int    queuePosition;    /* calculated, 0 when not waiting */
 } Patient;
 
