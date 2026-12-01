@@ -5,18 +5,18 @@
 
 /* File format: one patient per line, fields separated by '|' :
    id|name|age|gender|symptoms|phone|priority|status|date|time|registeredAt|calledAt|completedAt|arrivalSeq */
-#define FIELD_COUNT 14
+#define FIELD_COUNT 15
 
 int savePatientRecords(const PatientRegistry *reg, const char *path) {
     FILE *f = fopen(path, "w");
     if (!f) return 0;
     for (int i = 0; i < reg->count; i++) {
         const Patient *p = &reg->items[i];
-        fprintf(f, "%d|%s|%d|%s|%s|%s|%d|%d|%s|%s|%.0f|%.0f|%.0f|%ld\n",
+        fprintf(f, "%d|%s|%d|%s|%s|%s|%d|%d|%s|%s|%.0f|%.0f|%.0f|%ld|%d\n",
                 p->id, p->name, p->age, p->gender, p->symptoms, p->phone,
                 (int)p->priority, (int)p->status, p->regDate, p->regTime,
                 (double)p->registeredAt, (double)p->calledAt,
-                (double)p->completedAt, p->arrivalSeq);
+                (double)p->completedAt, p->arrivalSeq, p->archived);  
     }
     return fclose(f) == 0;
 }
@@ -32,7 +32,8 @@ static int splitLine(char *line, char *fields[], int max) {
 
 static int parseLine(char *line, Patient *p) {
     char *f[FIELD_COUNT];
-    if (splitLine(line, f, FIELD_COUNT) != FIELD_COUNT) return 0;
+    int fieldCount = splitLine(line, f, FIELD_COUNT);
+    if (fieldCount != 14 && fieldCount != 15) return 0;
     memset(p, 0, sizeof *p);
     p->id = atoi(f[0]);
     snprintf(p->name, sizeof p->name, "%s", f[1]);
@@ -47,8 +48,9 @@ static int parseLine(char *line, Patient *p) {
     p->calledAt     = (time_t)atof(f[11]);
     p->completedAt  = (time_t)atof(f[12]);
     p->arrivalSeq   = atol(f[13]);
+    p->archived = (fieldCount == 15) ? atoi(f[14]) : 0;
     if (p->id <= 0 || p->name[0] == '\0' || pr < 1 || pr > 3 || st < 0 || st > 2 ||
-        p->arrivalSeq <= 0) return 0;
+        p->arrivalSeq <= 0 || (p->archived != 0 && p->archived != 1)) return 0; 
     p->priority = (Priority)pr;
     p->status = (Status)st;
     return 1;
